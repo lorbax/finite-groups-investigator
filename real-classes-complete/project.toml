@@ -1,0 +1,29 @@
+manuscript = "tex/real-classes-complete.tex"
+context = ["proof-attempt.md"]
+lean_dir = "lean"
+source_roots = [".", "goals"]
+proof_namespace = "RealClassProofs"
+
+[[targets]]
+id = "A"
+environment = "mainthm"
+label = "thm:main"
+libraries = ["OddComplement"]
+goal_module = "TheoremAGoal"
+goal = "Manuscript.TheoremA"
+
+[[targets]]
+id = "B"
+environment = "maincor"
+label = "cor:products"
+libraries = ["OddComplement"]
+goal_module = "CorollaryBGoal"
+goal = "Manuscript.CorollaryB"
+
+[[targets]]
+id = "C"
+environment = "mainthm"
+label = "thm:example"
+libraries = ["Counterexample"]
+goal_module = "TheoremCGoal"
+goal = "Manuscript.TheoremC"
