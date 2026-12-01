@@ -1,0 +1,372 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\Real}{Real}
+\DeclareMathOperator{\Stab}{Stab}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\numberwithin{equation}{section}
+
+\title[Real class sizes and normal Sylow \(2\)-subgroups]
+{Real class sizes in groups with a normal Sylow \(2\)-subgroup}
+\author{Lorenzo Bonazzi}
+\date{November 26, 2026}
+\subjclass[2020]{Primary 20E45; Secondary 20D20}
+\keywords{Real conjugacy class, class size, prime graph, normal Sylow subgroup}
+\hypersetup{pdftitle={Real class sizes in groups with a normal Sylow 2-subgroup},
+	pdfauthor={Lorenzo Bonazzi}}
+
+\begin{document}
+	\begin{abstract}
+		We construct a finite group of order \(10{,}240\) with a normal Sylow
+		\(2\)-subgroup and real conjugacy class sizes \(1,5,16\). This disproves
+		Tong-Viet's conjecture that the prime graph on real class sizes is connected
+		for every finite group with a normal Sylow \(2\)-subgroup. For such a group
+		\(G=P\rtimes Q\), with \(P\) the Sylow \(2\)-subgroup, we characterize the
+		condition that all real class sizes are prime powers in terms of the action
+		of \(Q\) on \(P\). If \(Q\) centralizes \(\Omega_1(Z(P))\cap P'\), the
+		product of representatives of real classes of sizes \(2^a\) and odd \(m\)
+		is real and has class size \(2^a m\). In particular, this formula holds
+		when \(P'\) is cyclic.
+	\end{abstract}
+	\maketitle
+	
+	\section{Introduction}\label{sec:intro}
+	
+	All groups in this paper are finite. An element \(x\) of a group \(G\)
+	is \emph{real} if \(x\) is conjugate to \(x^{-1}\) in \(G\). We denote
+	the set of real elements by \(\Real(G)\). The vertices of the prime
+	graph \(\Delta^*(G)\) are the primes that divide \(|x^G|\) for some
+	\(x\in\Real(G)\). Two distinct primes \(r\) and \(s\) are adjacent if
+	\(rs\) divides the size of a real conjugacy class.
+	
+	Tong-Viet conjectured that \(\Delta^*(G)\) is connected whenever \(G\)
+	has a normal Sylow \(2\)-subgroup \(P\) \cite[discussion following
+	Theorem~3.7]{TV}. He established the conjecture under the additional
+	hypothesis \(\Real(P)\subseteq Z(P)\) \cite[Lemma~3.6]{TV}. See also
+	Sotomayor \cite[discussion following Theorem~4.7]{Sot}.
+	
+	Theorem~\ref{thm:example} disproves the conjecture. We construct a group
+	\(G=P\rtimes C_5\) of order \(2^{11}\cdot5\) whose real class sizes are
+	exactly \(\{1,5,16\}\). Thus \(\Delta^*(G)\) has two isolated vertices,
+	\(2\) and \(5\). The mechanism is an automorphism of \(P\) of order \(5\)
+	which moves a central involution and preserves every noncentral real
+	\(P\)-class.
+	
+	If the Sylow \(2\)-subgroup \(P\) is normal, every real class of odd size
+	consists of elements of order at most two in \(Z(P)\). Theorem~\ref{thm:main}
+	characterizes prime-power real class sizes in terms of the action of an odd
+	complement. Proposition~\ref{prop:products} shows that if the complement
+	fixes the involutions in \(Z(P)\cap P'\), then real class sizes \(2^a\)
+	and odd \(m\) multiply exactly.
+	
+	We write \(x^g=g^{-1}xg\) and \([x,g]=x^{-1}x^g\). Throughout, the
+	condition that all real class sizes are prime powers allows the class
+	size \(1\).
+	
+	\begin{mainthm}\label{thm:main} 
+		Let \(G\) have a normal Sylow \(2\)-subgroup \(P\) and a Hall
+		\(2'\)-subgroup \(Q\). Write \(V=\Omega_1(Z(P))=\{z\in Z(P)\mid z^2=1\}\).
+		All real class sizes of \(G\) are prime powers if and
+		only if \(Q\) stabilizes every noncentral real \(P\)-class and all \(Q\)-orbits
+		on \(V\) have lengths that are powers of a single odd prime \(p\).
+		Under these equivalent conditions, suppose that \(G\) has real classes
+		of sizes \(2^a\) and \(p^b\) with \(a,b\ge1\). Put \(W=[V,Q]\).
+		Then the following hold.
+		\begin{enumerate}
+			\item \label{prop:reduction}  
+			\(W\le P'\), \(|W|\ge4\), and \(|W|\)
+			divides the size of every noncentral real \(P\)-class.
+			\item \(C_Q(V)=C_Q(P)\), and \(Q/C_Q(P)\) contains a subgroup \(S\) of
+			order \(p\) such that every real class of \(P\rtimes S\) has prime-power
+			size and both a nontrivial \(2\)-power and a nontrivial \(p\)-power occur.
+		\end{enumerate}
+	\end{mainthm}
+	\begin{maincor}\label{cor:products}
+		With the notations above, suppose \(Q\) centralizes \(V\cap P'\). 
+		All real class sizes of \(G\) are
+		prime powers if and only if one of the following holds
+		\begin{enumerate}
+			\item \(G=P\times Q\),
+			\item or \(\Real(P)\subseteq Z(P)\)
+			and all \(Q\)-orbits on \(V\) have lengths that are powers of a single odd
+			prime.
+		\end{enumerate}
+	\end{maincor}
+	
+	\begin{mainthm}\label{thm:example}
+		There is a group \(G=P\rtimes C_5\) with \(|P|=2^{11}\) whose real
+		class sizes are exactly \(1,5,16\), with respective multiplicities
+		\(4,12,4\). The generator of \(C_5\) moves a central involution of \(P\)
+		and preserves each noncentral real \(P\)-class.
+	\end{mainthm}
+	
+    \section{Prime-power real class sizes}
+    We start with some preliminar results.
+	
+	\begin{lemma}[{\cite[Lemma~2.1(5)]{TV}}]\label{lem:odd}
+		If \(N\triangleleft H\) has odd index, then \(\Real(H)=\Real(N)\).
+	\end{lemma}
+	\begin{proof}
+		Let \(x^h=x^{-1}\). In \(H/N\) the image \(\bar h\) has odd order.
+		Raising the conjugation action of \(\bar h\) to that order gives
+		\(\bar x=\bar x^{-1}\). Since \(H/N\) has odd order, \(\bar x=1\).
+		Now \(x\in N\), and \(h^{[H:N]}\in N\) still inverts \(x\) because
+		\([H:N]\) is odd. The reverse inclusion follows from \(N\le H\).
+	\end{proof}
+	
+	\begin{lemma}\label{lem:orbit}
+		Let \(G=P\rtimes Q\) be as in Theorem~\ref{thm:main}. For \(x\in P\)
+		and \(C=x^P\),
+		\begin{equation}\label{eq:orbit}
+			|x^G|=|C|\,[Q:\Stab_Q(C)] .
+		\end{equation}
+		If \(x\in\Real(P)\) and \(z\in V\), then \(xz\in\Real(P)\) and
+		\((xz)^P=Cz\).
+	\end{lemma}
+	\begin{proof}
+		The \(G\)-class of \(x\) is the disjoint union of the distinct
+		\(Q\)-translates of \(C\), each of size \(|C|\). For \(z\in V\) and
+		\(h\in P\), we have \((xz)^h=x^hz\). This proves the class identity.
+		If \(h\) inverts \(x\), it also inverts \(xz\), since \(z=z^{-1}\).
+	\end{proof}
+	
+	\begin{prop}\label{prop:products}
+		Suppose \(Q\) centralizes \(V\cap P'\). If \(x,z\in\Real(G)\),
+		\(|x^G|=2^a\) with \(a\ge0\), and \(|z^G|=m\) is odd, then \(xz\in\Real(G)\) and
+		\(|(xz)^G|=2^a m\). The centralizer hypothesis holds whenever \(P'\) is cyclic.
+	\end{prop}
+	
+	\begin{proof}
+		By Lemma~\ref{lem:odd}, \(x,z\in\Real(P)\). Set \(C=x^P\). Equation~\eqref{eq:orbit}
+		gives \(C=x^G\) and \(|z^P|=1\), so \(z\in V\). Hence \(xz\) is
+		real and \((xz)^P=Cz\) by Lemma~\ref{lem:orbit}. Since \(Q\) stabilizes
+		\(C\), we have \(C_Q(z)\le\Stab_Q(Cz)\). Conversely, if
+		\(q\in\Stab_Q(Cz)\), then \(Cz=Cz^q\). The image of \(C\) in \(P/P'\)
+		is \(\{xP'\}\), so \(d=z^{-1}z^q\) belongs to \(V\cap P'\). Since
+		\(d^q=d\) and \(d^2=1\), we have \(z^{q^2}=(zd)^q=z\). The order of
+		\(q\) is odd, so \(z^q=z\). Thus \(\Stab_Q(Cz)=C_Q(z)\), and
+		\eqref{eq:orbit} gives \(|(xz)^G|=2^a[Q:C_Q(z)]=2^a m\).
+		
+		If \(P'\) is cyclic, its \(Q\)-invariant subgroup \(V\cap P'\) has order
+		at most \(2\), so \(Q\) fixes it pointwise.
+	\end{proof}
+	
+	\begin{proof}[Proof of Theorem~\ref{thm:main}]
+		By Lemma~\ref{lem:odd}, \(\Real(G)=\Real(P)\). For a noncentral real
+		element \(x\) of \(P\), the factors in \eqref{eq:orbit} are a nontrivial
+		power of \(2\) and an odd integer. Their product is a prime power exactly
+		when \(Q\) stabilizes \(x^P\). The central real elements of \(P\) are the
+		elements of \(V\), whose \(G\)-class sizes are their \(Q\)-orbit lengths.
+		These lengths are also the real class sizes of \(V\rtimes Q\), whose prime
+		graph is connected by \cite[Lemma~3.6]{TV}. If all the lengths are prime
+		powers, this graph has no edges and hence at most one vertex. The prime
+		is odd since \(Q\) has odd order. If all lengths are \(1\), any odd prime
+		suffices. This prove the first statement. \newline 
+		We now prove point 1. By previous point, \(Q\) preserves every non-central real
+		\(P\)-class \(C\) and moves an element of \(V\). For \(z\in V\), the
+		translate \(Cz\) is another noncentral real \(P\)-class. Therefore
+		\[
+		Cz=(Cz)^q=Cz^q,\qquad C=C(z^{-1}z^q)
+		\qquad(q\in Q).
+		\]
+		The multipliers \(z^{-1}z^q\) generate \(W\), so \(W\) acts on \(C\)
+		by multiplication. This action is free. For \(x\in C\) and \(w\in W\),
+		the relation \(xw\in x^P\) also gives \(w\in P'\). Hence \(|W|\)
+		divides \(|C|\) and \(W\le P'\). Because \(Q\) moves \(V\), \(W\ne1\).
+		If \(|W|=2\), every coset of \(W\) in \(V\) would be a \(Q\)-invariant
+		pair. A group of odd order acts trivially on each such pair, which
+		would give \(W=1\).
+		
+		For point 2, put \(K=C_Q(V)\). Every real \(P\)-class is \(K\)-invariant, so all
+		real class sizes of \(PK\) are powers of \(2\) by
+		Lemmas~\ref{lem:odd} and~\ref{lem:orbit}. By \cite[Theorem~C]{NST},
+		\(PK\) has a normal \(2\)-complement, which must equal \(K\).
+		Consequently \([P,K]\le P\cap K=1\), giving
+		\(K=C_Q(P)\). This kernel is normal in \(G\), and quotienting by it
+		preserves \(P\) and its conjugacy orbits. Lemma~\ref{lem:odd} applied
+		in the quotient shows that it also preserves all real class sizes.
+		The group \(Q/K\) now acts faithfully on \(V\), and \(p\mid |Q/K|\)
+		by the orbit of size \(p^b\). A subgroup \(S\) of order \(p\) moves
+		some element of \(V\) and preserves each noncentral real \(P\)-class.
+		There is such a class because an even real class size occurs. Applying
+		\eqref{eq:orbit} in \(P\rtimes S\) proves the assertion.
+	\end{proof}
+	\begin{proof}[Proof of Corollary~\ref{cor:products}]
+        Assume that all real class sizes of \(G\) are prime powers. By Theorem~\ref{thm:main}, the \(Q\)-orbit lengths on \(V\) are powers of a single odd prime. If \(\Real(P)\subseteq Z(P)\), this gives (2).
+
+        Otherwise, take a noncentral real element \(x\in P\). Theorem~\ref{thm:main} says that \(Q\) stabilizes \(x^P\), so the class-size formula~\eqref{eq:orbit} gives
+\[
+|x^G|=|x^P|=2^a
+\qquad\text{with } a\ge 1.
+\]
+        If a real element \(z\) had odd class size \(m>1\), Proposition~\ref{prop:products} would give a real element \(xz\) of class size \(2^a m\). This size has both \(2\) and an odd prime as divisors, contradicting the prime-power hypothesis.
+
+        Thus all real class sizes are powers of \(2\). By the normal \(2\)-complement criterion \cite[Theorem~C]{NST}, \(G\) has a normal \(2\)-complement \(N\). The image of \(Q\) in the \(2\)-group \(G/N\) has odd order, so it is trivial. Hence \(Q\le N\), and their equal orders give \(Q=N\). Since \(P\) and \(Q\) are both normal and intersect trivially, they commute. Thus \(G=P\times Q\), which is (1).
+
+        We now prove that if (1) or (2) holds, then all real class sizes are prime powers. Assume (1), \(Q\) centralizes \(P\). Every real element \(x\) of \(G\) lies in \(P\), and \(|x^G|=|x^P|\) is a power of \(2\).
+        If (2) holds, every real \(P\)-class is central, so the condition of Theorem~\ref{thm:main} on noncentral real \(P\)-classes is automatically satisfied. The other condition of Theorem~\ref{thm:main} is exactly the orbit condition in (2). Hence all real class sizes are prime powers.
+    \end{proof}
+	
+	\begin{example}\label{ex:ut}
+		The containment \([V,Q]\le P'\) is insufficient for the prime-power
+		condition, even if \([V,Q]\) acts regularly on every noncentral real
+		\(P\)-class. Let \(P=\operatorname{UT}_3(\F_4)\), and write \(a,b,c\)
+		for the entries in positions \(12,23,13\). Let \(Q=\langle\alpha\rangle\), where
+		\(\alpha(a,b,c)=(\omega a,b,\omega c)\) and
+		\(\omega\in\F_4^\times\) has order \(3\). The commutator with an element
+		having first two coordinates \(a',b'\) has last coordinate \(ab'+a'b\).
+		For \((a,b)\ne(0,0)\), these values fill \(\F_4\). Thus \(P'=Z(P)\)
+		is the last coordinate, and each noncentral \(P\)-class is the whole
+		fibre over \((a,b)\). Inversion preserves \(a,b\), so every such class
+		is real. On the additive centre, the map \(z\mapsto z^\alpha-z\) is multiplication by
+		\(\omega-1\). Hence \(W=[V,Q]=Z(P)\). The fibres with \(a=0\),
+		\(b\ne0\) have \(G\)-class size \(4\), while those with \(a\ne0\)
+		give size \(12\) in \(G=P\rtimes Q\). The nonzero centre elements form
+		one class of size \(3\). The full set of real sizes is \(\{1,3,4,12\}\).
+	\end{example}
+
+	
+	
+
+	
+	\begin{proof}[Proof of Theorem~\ref{thm:example}]
+		Let \(F=\F_4\) and \(E=\F_{16}\), and write \(\bar u=u^4\) for
+		conjugation over \(F\). Choose \(\lambda\in E^\times\) of order \(5\)
+		and put \(c=\lambda+\lambda^4\). Then \(\bar c=c\) and
+		\[
+		c^2+c+1=1+\lambda+\lambda^2+\lambda^3+\lambda^4=0.
+		\]
+		Hence \(c\in F\setminus\F_2\). Since \(\lambda\notin F\), each
+		element of \(E\) is uniquely \(r+s\lambda\) with \(r,s\in F\).
+		The map \(\pi(r+s\lambda)=r\) is an \(F\)-linear projection fixing \(F\).
+		
+		On \(P=\F_2\times E\times E\times F\), set
+		\begin{equation}\label{eq:group}
+			(a,u,z,t)(b,v,w,s)
+			=\bigl(a+b,\,u+v,\,z+w+av+c(uv)^8,\,t+s+\pi(u\bar v)\bigr).
+		\end{equation}
+		The correction in the last two coordinates is a bilinear map
+		\(\beta\) over \(\F_2\) in the variables \((a,u)\) and \((b,v)\).
+		Thus \(\beta(i,j)+\beta(i+j,k)=\beta(j,k)+\beta(i,j+k)\), proving
+		associativity. The zero tuple is the identity. The last two coordinates
+		form a central elementary abelian subgroup containing every square, so
+		each tuple has an inverse. This gives \(|P|=2\cdot16^2\cdot4=2^{11}\).
+		Since \(\lambda\bar\lambda=1\) and \((\lambda^2)^8=\lambda\), the map
+		\[
+		\alpha(a,u,z,t)=(a,\lambda u,\lambda z,t)
+		\]
+		preserves \eqref{eq:group} and has order \(5\). Take
+		\(G=P\rtimes\langle\alpha\rangle\).
+		
+		For \(x=(a,u,z,t)\) and \(y=(b,v,w,s)\), formula~\eqref{eq:group} gives
+		\begin{equation}\label{eq:squares}
+			\begin{aligned}
+				x^2   &= (0,0,(a+c)u,\,u\bar u),\\
+				[x,y] &= (0,0,av+bu,\,u\bar v+v\bar u).
+			\end{aligned}
+		\end{equation}
+		Indeed \((u^2)^8=u\), and both \(u\bar u\) and \(u\bar v+v\bar u\)
+		are fixed by the involution of \(E/F\), hence by \(\pi\). Since
+		\(x^4=1\), the element \(y\) inverts \(x\) exactly when \([x,y]=x^2\).
+		For \(u\ne0\), comparison of the last two coordinates of
+		\eqref{eq:squares}, with \(r=v/u\), yields
+		\[
+		a+c=ar+b,\qquad 1=r+\bar r .
+		\]
+		If \(a=0\), the first equation forces \(c=b\in\F_2\). If \(a=1\), it
+		forces \(r=1+c+b\in F\), in which case \(r+\bar r=0\).
+		Both cases are impossible. Conversely \(u=0\) gives \(x^2=1\). We have
+		therefore determined all the real elements of \(P\).
+		
+		Taking \(b=1,v=0\) in \eqref{eq:squares} first forces \(u=0\) for a
+		central element \(x\), and varying \(v\) then forces \(a=0\). Conversely
+		all tuples \((0,0,z,t)\) are central. For \(x=(1,0,z,t)\) the commutators
+		range over exactly the tuples \((0,0,v,0)\), \(v\in E\). Its class is
+		therefore
+		\[
+		C_t=\{(1,0,z',t)\mid z'\in E\},\qquad |C_t|=16 .
+		\]
+		The automorphism \(\alpha\) preserves \(C_t\), since it sends \(z'\)
+		to \(\lambda z'\). Explicitly, conjugation of \(x\) by
+		\((0,\lambda z-z,0,0)\) sends it to \(\alpha(x)\). On \(Z(P)\), the
+		automorphism sends the involution \((0,0,1,0)\) to \((0,0,\lambda,0)\).
+		Here \(V=Z(P)\) and \(W=[V,\langle\alpha\rangle]=\{(0,0,v,0)\mid
+		v\in E\}\), since multiplication by \(\lambda-1\) maps \(E\) onto
+		itself. Formula~\eqref{eq:squares} gives \(W\le P'\), so the moved
+		involution belongs to \(V\cap P'\).
+		
+		By Lemma~\ref{lem:odd}, the real elements of \(G\) are precisely the
+		tuples with \(u=0\). For each fixed \(t\in F\), the fifteen nonzero
+		central \(z\)-coordinates fall into three orbits of length \(5\).
+		As \(t\) ranges over the four elements of \(F\), this gives twelve
+		classes. The resulting count is
+		\begin{center}
+			\begin{tabular}{@{}lrr@{}}
+				\toprule
+				Real elements & \(G\)-class size & Number of classes\\
+				\midrule
+				\((0,0,0,t)\)                   & 1  & 4\\
+				\((0,0,z,t)\), \(z\ne0\)       & 5  & 12\\
+				\((1,0,z,t)\)                   & 16 & 4\\
+				\bottomrule
+			\end{tabular}
+		\end{center}
+		The graph \(\Delta^*(G)\) consequently has vertices \(2,5\) and no edge.
+	\end{proof}
+	
+	\begin{thebibliography}{9}
+		
+		\bibitem{SmallGrp}
+		H.~U. Besche, B.~Eick and E.~A. O'Brien,
+		\href{https://github.com/gap-packages/smallgrp/releases/tag/v1.5.4}
+		{\emph{SmallGrp: The GAP Small Groups Library}}, version 1.5.4, 2024.
+	
+		
+		\bibitem{DPS}
+		S.~Dolfi, E.~Pacifici and L.~Sanus,
+		\href{https://doi.org/10.1007/s11856-010-0008-y}
+		{Finite groups with real conjugacy classes of prime size},
+		\emph{Israel J. Math.} \textbf{175} (2010), 179--189.
+		
+		\bibitem{GAP}
+		The GAP Group,
+		\href{https://github.com/gap-system/gap/releases/tag/v4.14.0}
+		{\emph{GAP -- Groups, Algorithms, and Programming}}, version 4.14.0, 2024.
+		
+		\bibitem{Hall}
+		P.~Hall, \href{https://doi.org/10.1112/jlms/s1-3.2.98}
+		{A note on soluble groups}, \emph{J. London Math. Soc.}
+		\textbf{3} (1928), 98--105.
+		
+		\bibitem{NST}
+		G.~Navarro, L.~Sanus and P.~H. Tiep,
+		\href{https://doi.org/10.1007/s11856-009-0045-6}
+		{Real characters and degrees}, \emph{Israel J. Math.}
+		\textbf{171} (2009), 157--173.
+		
+		\bibitem{Sot}
+		V.~Sotomayor, \href{https://doi.org/10.1017/9781009563208.009}
+		{Finite groups and the class-size prime graph revisited},
+		in \emph{Groups St Andrews 2022 in Newcastle}, Cambridge University Press,
+		2024, pp.~341--359.
+		
+		\bibitem{TV}
+		H.~P. Tong-Viet, \href{https://doi.org/10.1007/s11856-018-1776-z}
+		{Real class sizes}, \emph{Israel J. Math.} \textbf{228} (2018), 753--769.
+		
+	\end{thebibliography}
+\end{document}
