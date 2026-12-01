@@ -1,45 +1,79 @@
-# Finite-group conjecture prototype
+# Finite-groups research CLI
 
-The prototype checks whether an element conjugate to its inverse has square `1` in an abelian group. GAP searches the SmallGroups catalogue. Lean proves the theorem from the group laws in Lean 4 core. Both use the conjugation convention `x^g = g⁻¹ * x * g`.
+Use one directory per research project. Run `finite-groups` from that directory
+or select it with `--project DIR`. The project can live anywhere on disk. To use
+the CLI across projects, install it with `cargo install --path .` from this checkout.
 
-## Replay
+## Commands
 
-Run from the repository root with Cargo, GAP with SmallGrp, and Lean 4 on `PATH`. Tested with Cargo 1.94.1, GAP 4.14.0, SmallGrp 1.5.4, and Lean 4.19.0 with Lake 5.0.0.
+| Command | Operation |
+| --- | --- |
+| `prove --list` | List the selected project's proof target IDs, manuscript labels, and Lean goals. |
+| `prove [TARGET]` | Generate and verify one proof per configured target, or just the named one. |
+| `check FILE.lean` | Run Lean on a given source file using its directory for toolchain selection. |
+| `search SCRIPT.g` | Run a GAP script with the selected project as its working directory. |
+| `literature "CONJECTURE"` | Ask Codex to search for sources and compare them with the supplied conjecture. Use `--prompt FILE` for custom instructions. |
 
-```sh
-cargo --version
-gap --version
-lean --version
-lake --version
-```
+File arguments are relative to the selected project. Only `prove` requires a
+`project.toml`. Proof generation uses Lean 4 and a signed-in Codex CLI.
+Literature search uses the same Codex login. GAP searches use GAP on your path.
 
-Run the files directly.
-
-```sh
-gap -q -A -r --quitonbreak gap/search.g
-lean lean/Broken.lean  # Expected exit status 1
-lean lean/Fixed.lean
-```
-
-Run the same checks through the Rust CLI.
+From the tool checkout, select the included manuscript with `--project real-classes-complete`.
 
 ```sh
-cargo run --quiet -- search
-cargo run --quiet -- lean-broken  # Expected exit status 1
-cargo run --quiet -- lean-fixed
+cargo run -- --project real-classes-complete prove --list
+cargo run -- --project real-classes-complete prove
+cargo run -- --project real-classes-complete prove B
 ```
 
-GAP visits 144 catalogue entries of orders 1–32 and checks all 1,018 elements in the 55 abelian groups. It finds no abelian counterexample. The unrestricted run stops at `SmallGroup(6, 1)`, isomorphic to `S₃`. In the tested run, `x = (1,2,3)` and `g = (2,3)` give `x^g = x⁻¹ = x² = (1,3,2)`.
+The project's manifest selects Theorem A, Corollary B and Theorem C. Each gets
+its own generation session and verification result.
 
-In `lean/Broken.lean`, Lean rejects `exact h` because the existential conjugacy hypothesis has a different type from the goal `x * x = 1`. `lean/Fixed.lean` has the same theorem statement with a repaired proof body. It uses commutativity to simplify `g⁻¹ * x * g` to `x`. A fresh Lean process accepts the proof, and `#print axioms` reports an empty dependency list.
+## Set up another research thread
 
-## Literature search
+Put a `project.toml` in the research directory. For example, a manuscript in
+`paper/article.tex` with a formal goal in `formal/Algebra/Goals.lean` can use this manifest.
 
-Start with a conjecture in plain language. The `literature` command runs Codex with live web search and asks it to compare up to two sources with that text. It reuses the active Codex CLI login. Sign in with ChatGPT to use your subscription. [Codex authentication](https://developers.openai.com/codex/auth)
+```toml
+manuscript = "paper/article.tex"
+context = ["notes/current.md"]
+lean_dir = "formal"
 
-```sh
-codex login status
-cargo run --quiet -- literature "Every group of prime order is cyclic."
+[[targets]]
+id = "prime-order"
+environment = "theorem"
+label = "thm:prime-order"
+libraries = ["Algebra.Definitions"]
+goal_module = "Algebra.Goals"
+goal = "MyPaper.PrimeOrder"
 ```
 
-With no argument, `literature` uses the demo’s abelian-group conjecture. You can write a Lean statement when you are ready to formalize the conjecture.
+Run `finite-groups prove prime-order` inside that directory. Add additional
+`[[targets]]` tables in the order you want them attempted. Each target identifies
+a labeled LaTeX environment and a Lean declaration of type `Prop`. Keep that
+formal goal in sync with the mathematical statement.
+
+- `context` lists optional project files such as research notes. A target can set
+  `source` to the file containing its statement when the manuscript uses LaTeX includes.
+- `lean_dir` defaults to the project root. `source_roots` defaults to `["."]`
+  relative to `lean_dir`. List local supporting modules in `libraries` in
+  dependency order. A dotted module name such as `Algebra.Definitions` resolves
+  to `Algebra/Definitions.lean` in those roots. Installed Lean dependencies are
+  available through `LEAN_PATH`, including when running under `lake env`.
+- By default a goal `MyPaper.PrimeOrder` generates `PrimeOrder.lean` with a
+  theorem named `Generated.PrimeOrder`. Use a target's `output_module` or the
+  project's `proof_namespace` to choose other names.
+
+Each run has a fresh directory under `<lean_dir>/attempts/`. Set `attempts_dir`
+relative to the project to choose a different location. The directory contains
+the returned Lean sources, per-target logs and a private `.proof-build/` for
+compiled modules. Lean independently checks each proof against its configured
+goal and audits transitive axioms. A proof relying on `sorry` or an extra axiom
+is incomplete. The remaining targets still run, and the command exits nonzero
+if any selected target is incomplete.
+
+## Development
+
+The CLI conventions are in [AGENTS.md](AGENTS.md). Run `cargo test` for the
+project and command tests. With Lean 4 on your path, run
+`cargo test -- --include-ignored` to include kernel verification.
